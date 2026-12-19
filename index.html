@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etkileşimli Türkiye Haritası</title>
+<style>
+  body{margin:0 auto;max-width:960px;padding:20px;font-family:system-ui,sans-serif;color:#14233b}
+  #secim{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Etkileşimli Türkiye Haritası</h1>
+<p>Bir ilin üzerine gel ya da tıkla. Renkler aşağıdaki örnek sayılara göre verilir.</p>
+<div id="harita"></div>
+<p id="secim" aria-live="polite"></p>
+<p><small>Örnek veriler uydurmadır. Harita çizimi: <a href="https://github.com/dnomak/svg-turkiye-haritasi">dnomak/svg-turkiye-haritasi</a> (MIT).</small></p>
+<script src="turkey-map-data.js"></script>
+<script src="turkey-map.js"></script>
+<script>
+  TurkeyMap.create(document.getElementById('harita'), {
+    values: { 34: 950, '06': 620, 35: 540, 16: 310, '07': 280, 42: 190, 27: 150, 55: 90, 25: 40, 65: 20 },
+    onClick: function (il) {
+      document.getElementById('secim').textContent =
+        il.name + ' (' + il.plate + ') · ' + il.region + ' · ' + (il.value === null ? 'veri yok' : il.value);
+    }
+  });
+</script>
+</body>
+</html>
